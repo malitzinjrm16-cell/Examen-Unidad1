@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Aerolíneas</title>
+</head>
+<body>
+<h2>Listado de Aerolíneas</h2>
+<a th:href="@{/entidades/nuevo}">Agregar Nueva Aerolínea</a>
+<br><br>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>País</th>
+        <th>Fundación</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${aerolineas}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.nombre}"></td>
+        <td th:text="${a.pais}"></td>
+        <td th:text="${a.fundacion}"></td>
+        <td>
+            <a th:href="@{/entidades/editar/{id}(id=${a.id})}">Editar</a> |
+            <a th:href="@{/entidades/eliminar/{id}(id=${a.id})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

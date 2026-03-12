@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Aerolínea</title>
+</head>
+<body>
+<h2>Editar Registro</h2>
+<form th:action="@{/entidades/actualizar}" th:object="${aerolinea}" method="post">
+    <label>ID (No editable):</label>
+    <input type="number" th:field="*{id}" readonly><br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}"><br>
+
+    <label>País:</label>
+    <input type="text" th:field="*{pais}"><br>
+
+    <label>Año de Fundación:</label>
+    <input type="number" th:field="*{fundacion}"><br>
+
+    <button type="submit">Actualizar</button>
+    <a th:href="@{/entidades}">Cancelar</a>
+</form>
+</body>
+</html>
