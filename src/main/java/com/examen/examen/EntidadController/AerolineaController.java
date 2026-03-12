@@ -9,10 +9,8 @@ import java.util.*;
 @RequestMapping("/aerolineas")
 public class AerolineaController {
 
-    // Lista en memoria para cumplir con la restricción de "sin repositorios"
     private static List<Map<String, Object>> lista = new ArrayList<>();
 
-    // Bloque estático para precargar los 10 registros mínimos requeridos
     static {
         String[] nombres = {"Aeroméxico", "Iberia", "Lufthansa", "Avianca", "LATAM", "Copa", "American", "Air France", "British", "Qantas"};
         String[] paises = {"México", "España", "Alemania", "Colombia", "Chile", "Panamá", "EE.UU.", "Francia", "Reino Unido", "Australia"};
@@ -26,14 +24,16 @@ public class AerolineaController {
         }
     }
 
-    @GetMapping // Ruta: /aerolineas
+    @GetMapping
     public String listar(Model model) {
         model.addAttribute("aerolineas", lista);
         return "lista";
     }
 
-    @GetMapping("/nuevo") // Ruta: /aerolineas/nuevo
-    public String crear() { return "crear"; }
+    @GetMapping("/nuevo")
+    public String crear() {
+        return "crear";
+    }
 
     @PostMapping("/guardar")
     public String guardar(@RequestParam int id, @RequestParam String nombre, @RequestParam String pais, @RequestParam int fundacion) {
@@ -46,9 +46,12 @@ public class AerolineaController {
         return "redirect:/aerolineas";
     }
 
-    @GetMapping("/editar/{id}") // Ruta: /aerolineas/editar/{id}
+    @GetMapping("/editar/{id}")
     public String editar(@PathVariable int id, Model model) {
-        Map<String, Object> registro = lista.stream().filter(a -> a.get("id").equals(id)).findFirst().orElse(null);
+        Map<String, Object> registro = lista.stream()
+                .filter(a -> a.get("id").equals(id))
+                .findFirst()
+                .orElse(null);
         model.addAttribute("aerolinea", registro);
         return "editar";
     }
@@ -60,9 +63,12 @@ public class AerolineaController {
         return "redirect:/aerolineas";
     }
 
-    @GetMapping("/eliminar/{id}") // Ruta: /aerolineas/eliminar/{id}
+    @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable int id, Model model) {
-        Map<String, Object> registro = lista.stream().filter(a -> a.get("id").equals(id)).findFirst().orElse(null);
+        Map<String, Object> registro = lista.stream()
+                .filter(a -> a.get("id").equals(id))
+                .findFirst()
+                .orElse(null);
         model.addAttribute("aerolinea", registro);
         return "eliminar";
     }

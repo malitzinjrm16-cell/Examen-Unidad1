@@ -6,7 +6,6 @@ public class Aerolinea {
     private String pais;
     private int fundacion;
 
-    // Constructores, Getters y Setters
     public Aerolinea() {}
     public Aerolinea(int id, String nombre, String pais, int fundacion) {
         this.id = id;
@@ -14,5 +13,4 @@ public class Aerolinea {
         this.pais = pais;
         this.fundacion = fundacion;
     }
-    // ... (Generar Getters y Setters)
 }
